@@ -45,3 +45,15 @@ Fuer den geplanten Upstream-PR: drei Tests mocken `@/lib/standalone-display` nur
 `canOpenUrlInNewWindow` (`file-preview-modal-history`, `files-overlays-focus`,
 `preview-shell`) und brauchen zusaetzlich `isStandaloneDisplayMode: () => false`,
 sonst 16 rote Tests. Mit ergaenzten Mocks: 111/111 gruen (gegen 1.19.1).
+
+## 14.11.2026: Favicon-Patch an Upstream 1.21.2 angepasst
+
+Upstream 1.21.2 (Security-Review) hat den DDG-Abruf in `app/api/favicon/route.ts` um
+`redirect: 'error'` ergänzt, der Body wird jetzt über `readBodyCapped(upstream, MAX_ICON_BYTES)`
+auf 256 KB gedeckelt und die Route ist nur noch für angemeldete Nutzer erreichbar.
+Der alte Anker passte nicht mehr, der tägliche Build brach ab 13.11. ab.
+
+- Anker und Ersetzung tragen jetzt `redirect: 'error'` (DDG-Fallback behält den Schutz).
+- Neuer Guard: `readBodyCapped(upstream, MAX_ICON_BYTES)` muss existieren. Der Direktabruf
+  läuft über dieselbe Variable, damit gilt der Größendeckel auch für ihn.
+- Alte Fassung: `favicon-v1-pre-1.21.2.py`.
