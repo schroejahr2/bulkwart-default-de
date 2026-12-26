@@ -57,3 +57,15 @@ Der alte Anker passte nicht mehr, der tägliche Build brach ab 13.11. ab.
 - Neuer Guard: `readBodyCapped(upstream, MAX_ICON_BYTES)` muss existieren. Der Direktabruf
   läuft über dieselbe Variable, damit gilt der Größendeckel auch für ihn.
 - Alte Fassung: `favicon-v1-pre-1.21.2.py`.
+
+## 26.12.2026: Patch 5 (Kontofarben) auf v2 umgestellt
+
+Upstream vergibt Kontofarben seit 1.22.2 (#1968) per `pickAccountColor()` statt per Hash
+und färbt rote oder zu ähnliche Bestandskonten einmalig um. `account-store.ts` importiert
+`generateAvatarColor` nicht mehr, der tägliche Build war deshalb seit 03.12. rot.
+
+- v2 gibt nur den Adressen in `ACCOUNT_COLOR_OVERRIDES` ihre feste Farbe, beim Hinzufügen
+  und beim Laden. Alle anderen Konten behalten die Upstream-Farbe.
+- Geprüft gegen 1.25.2: alle vier Patches greifen, `tsc --noEmit` ohne Fehler
+  (braucht `NODE_OPTIONS=--max-old-space-size=8192`), 407 Tests grün.
+- Alte Fassung: `patch5-v1.py`.
