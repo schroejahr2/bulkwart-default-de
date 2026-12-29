@@ -69,3 +69,18 @@ und färbt rote oder zu ähnliche Bestandskonten einmalig um. `account-store.ts`
 - Geprüft gegen 1.25.2: alle vier Patches greifen, `tsc --noEmit` ohne Fehler
   (braucht `NODE_OPTIONS=--max-old-space-size=8192`), 407 Tests grün.
 - Alte Fassung: `patch5-v1.py`.
+
+## 29.12.2026: an Upstream 1.26.3 angepasst, Patch 12 ausgemustert
+
+Der tägliche Build war seit 27.12. rot (Upstream 1.26.x).
+
+- **Patch 12 (PDF in der PWA) raus:** Upstream zeigt PDFs seit 1.26.0 überall mit dem eigenen
+  pdf.js-Viewer (`PdfView`). Ein `<iframe>` für PDFs gibt es in `file-preview-modal.tsx` nicht mehr.
+  Der Browser-Viewer wird nur noch zum Drucken benutzt. Letzte Fassung: `patch12-v2.py`.
+- **Favicon:** `isValidDomain()` heißt upstream jetzt `publicDomain()` (`lib/security/public-domain.ts`)
+  und lehnt zusätzlich lokale Namen ab. Guard und Redirect-Prüfung nutzen es.
+- **Patch 5 (Kontofarben):** nur der Import-Anker in `account-store.ts` geändert (`MAX_ACCOUNT_SLOTS`
+  kam dazu), Verhalten gleich.
+- Geprüft gegen 1.26.3: alle drei Patches greifen, `tsc --noEmit` ohne Fehler, 6335 von 6338 Tests grün.
+  Die drei roten prüfen genau das Upstream-Verhalten, das die Patches ersetzen: Servername in den
+  Kontoeinstellungen, Favicon nur über DuckDuckGo, Liste der Ausgangsadressen.
