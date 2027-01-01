@@ -84,3 +84,14 @@ Der tägliche Build war seit 27.12. rot (Upstream 1.26.x).
 - Geprüft gegen 1.26.3: alle drei Patches greifen, `tsc --noEmit` ohne Fehler, 6335 von 6338 Tests grün.
   Die drei roten prüfen genau das Upstream-Verhalten, das die Patches ersetzen: Servername in den
   Kontoeinstellungen, Favicon nur über DuckDuckGo, Liste der Ausgangsadressen.
+
+## 01.01.2027: an Upstream 1.26.4 angepasst, Anker robuster
+
+Der tägliche Build war seit 31.12. rot: Upstream holt Absender-Icons jetzt über
+`faviconUpstreamUrl()` (`FAVICON_UPSTREAM_URL`), und der Import in `account-store.ts` hat sich geändert.
+
+- **Favicon:** ersetzt nur noch den Anfang `const upstream = await fetch(`, die Argumente bleiben die
+  von Upstream. Im Modus „kein Drittanbieter-Verkehr" entfällt der Direktabruf.
+- **Patch 5 (Kontofarben):** der Import-Anker hängt nur noch am Modulnamen `@/lib/account-utils`.
+- Geprüft gegen 1.26.4: alle drei Patches greifen, `tsc --noEmit` ohne Fehler, 6493 Tests grün, die
+  drei bekannten roten wie bei 1.26.3.
